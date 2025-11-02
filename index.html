@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caseoh's Titanic</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        header {
+            padding: 30px 0;
+            animation: pulse 2s infinite;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        .gif-container {
+            position: relative;
+            margin: 30px auto;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .gif-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: rotate 10s linear infinite;
+        }
+
+        .kill-counter {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 30px auto;
+            max-width: 600px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .counter-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #ff5252;
+        }
+
+        .total-kills {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #ffcc00;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 25px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            margin: 25px 0;
+            overflow: hidden;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff5252, #ffcc00);
+            border-radius: 12px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(255, 82, 82, 0.5);
+        }
+
+        .countries-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .country-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .country-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .country-name {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #4fc3f7;
+        }
+
+        .kill-count {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffcc00;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin: 10px;
+            min-width: 150px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff5252;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        @keyframes pulse {
+            0% { text-shadow: 0 0 10px rgba(255, 0, 0, 0.5); }
+            50% { text-shadow: 0 0 20px rgba(255, 0, 0, 0.8), 0 0 30px rgba(255, 0, 0, 0.6); }
+            100% { text-shadow: 0 0 10px rgba(255, 0, 0, 0.5); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .highlight {
+            animation: highlight 0.5s ease;
+        }
+
+        @keyframes highlight {
+            0% { background: rgba(255, 204, 0, 0.2); }
+            100% { background: rgba(0, 0, 0, 0.3); }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .gif-container {
+                width: 250px;
+                height: 250px;
+            }
+
+            .countries-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CASEOH'S TITANIC</h1>
+            <div class="subtitle">The Ultimate Survival Simulation</div>
+        </header>
+
+        <div class="gif-container">
+            <img src="https://c.tenor.com/LdQKla40f_UAAAAC/tenor.gif" alt="Caseoh doing jumping jacks">
+        </div>
+
+        <div class="kill-counter">
+            <div class="counter-title">TOTAL KILLS</div>
+            <div class="total-kills" id="total-kills">0</div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div>Target: 8,000,000,000 (8 Billion)</div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-value" id="kills-per-second">0</div>
+                <div class="stat-label">Kills/Second</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="time-to-complete">0</div>
+                <div class="stat-label">Time to Complete</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="countries">0</div>
+                <div class="stat-label">Countries Affected</div>
+            </div>
+        </div>
+
+        <div class="countries-container" id="countries-container">
+            <!-- Country cards will be generated here -->
+        </div>
+
+        <footer>
+            <p>Caseoh's Titanic Simulation | Data updates every 6 seconds</p>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize data
+        const countries = [
+            "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda", "Argentina",
+            "Armenia", "Australia", "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados",
+            "Belarus", "Belgium", "Belize", "Benin", "Bhutan", "Bolivia", "Bosnia and Herzegovina", "Botswana",
+            "Brazil", "Brunei", "Bulgaria", "Burkina Faso", "Burundi", "Cabo Verde", "Cambodia", "Cameroon",
+            "Canada", "Central African Republic", "Chad", "Chile", "China", "Colombia", "Comoros", "Congo",
+            "Costa Rica", "Croatia", "Cuba", "Cyprus", "Czechia", "Denmark", "Djibouti", "Dominica", "Dominican Republic",
+            "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Eswatini", "Ethiopia",
+            "Fiji", "Finland", "France", "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Greece", "Grenada",
+            "Guatemala", "Guinea", "Guinea-Bissau", "Guyana", "Haiti", "Honduras", "Hungary", "Iceland", "India",
+            "Indonesia", "Iran", "Iraq", "Ireland", "Israel", "Italy", "Jamaica", "Japan", "Jordan", "Kazakhstan",
+            "Kenya", "Kiribati", "Kosovo", "Kuwait", "Kyrgyzstan", "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia",
+            "Libya", "Liechtenstein", "Lithuania", "Luxembourg", "Madagascar", "Malawi", "Malaysia", "Maldives",
+            "Mali", "Malta", "Marshall Islands", "Mauritania", "Mauritius", "Mexico", "Micronesia", "Moldova",
+            "Monaco", "Mongolia", "Montenegro", "Morocco", "Mozambique", "Myanmar", "Namibia", "Nauru", "Nepal",
+            "Netherlands", "New Zealand", "Nicaragua", "Niger", "Nigeria", "North Korea", "North Macedonia", "Norway",
+            "Oman", "Pakistan", "Palau", "Palestine", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines",
+            "Poland", "Portugal", "Qatar", "Romania", "Russia", "Rwanda", "Saint Kitts and Nevis", "Saint Lucia",
+            "Saint Vincent and the Grenadines", "Samoa", "San Marino", "Sao Tome and Principe", "Saudi Arabia",
+            "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", "Slovakia", "Slovenia", "Solomon Islands",
+            "Somalia", "South Africa", "South Korea", "South Sudan", "Spain", "Sri Lanka", "Sudan", "Suriname",
+            "Sweden", "Switzerland", "Syria", "Taiwan", "Tajikistan", "Tanzania", "Thailand", "Timor-Leste", "Togo",
+            "Tonga", "Trinidad and Tobago", "Tunisia", "Turkey", "Turkmenistan", "Tuvalu", "Uganda", "Ukraine",
+            "United Arab Emirates", "United Kingdom", "United States", "Uruguay", "Uzbekistan", "Vanuatu", "Vatican City",
+            "Venezuela", "Vietnam", "Yemen", "Zambia", "Zimbabwe"
+        ];
+
+        // Initialize kill counts for each country
+        const countryKills = {};
+        const maxKillsPerCountry = 10000;
+        const minKillsPerCountry = 1000;
+
+        // Initialize country kills with random values
+        countries.forEach(country => {
+            countryKills[country] = Math.floor(Math.random() * (maxKillsPerCountry - minKillsPerCountry + 1)) + minKillsPerCountry;
+        });
+
+        // Total kills counter
+        let totalKills = 0;
+        const targetKills = 8000000000; // 8 billion
+        let killsPerSecond = 0;
+
+        // DOM elements
+        const totalKillsElement = document.getElementById('total-kills');
+        const progressBar = document.getElementById('progress-bar');
+        const countriesContainer = document.getElementById('countries-container');
+        const killsPerSecondElement = document.getElementById('kills-per-second');
+        const timeToCompleteElement = document.getElementById('time-to-complete');
+        const countriesCountElement = document.getElementById('countries');
+
+        // Create country cards
+        function createCountryCards() {
+            countriesContainer.innerHTML = '';
+            countries.forEach(country => {
+                const card = document.createElement('div');
+                card.className = 'country-card';
+                card.innerHTML = `
+                    <div class="country-name">${country}</div>
+                    <div class="kill-count" id="${country.replace(/\s+/g, '-')}">${countryKills[country].toLocaleString()}</div>
+                `;
+                countriesContainer.appendChild(card);
+            });
+        }
+
+        // Update kill counter
+        function updateKillCounter() {
+            // Add random kills (between 1000 and 10000)
+            const killsToAdd = Math.floor(Math.random() * 9001) + 1000;
+            totalKills += killsToAdd;
+
+            // Update kills per second
+            killsPerSecond = killsToAdd;
+
+            // Update country kills (randomly distribute among countries)
+            const countriesToUpdate = Math.floor(Math.random() * 5) + 1; // Update 1-5 countries
+            for (let i = 0; i < countriesToUpdate; i++) {
+                const randomCountry = countries[Math.floor(Math.random() * countries.length)];
+                const increase = Math.floor(Math.random() * 1000) + 100;
+                countryKills[randomCountry] += increase;
+            }
+
+            // Update UI
+            updateUI();
+        }
+
+        // Update UI elements
+        function updateUI() {
+            // Update total kills
+            totalKillsElement.textContent = totalKills.toLocaleString();
+
+            // Update progress bar
+            const progressPercentage = Math.min((totalKills / targetKills) * 100, 100);
+            progressBar.style.width = `${progressPercentage}%`;
+
+            // Update country cards
+            countries.forEach(country => {
+                const killCountElement = document.getElementById(country.replace(/\s+/g, '-'));
+                if (killCountElement) {
+                    killCountElement.textContent = countryKills[country].toLocaleString();
+                    killCountElement.parentElement.classList.add('highlight');
+                    setTimeout(() => {
+                        killCountElement.parentElement.classList.remove('highlight');
+                    }, 500);
+                }
+            });
+
+            // Update stats
+            killsPerSecondElement.textContent = killsPerSecond.toLocaleString();
+
+            // Calculate time to complete
+            const remainingKills = targetKills - totalKills;
+            const secondsToComplete = remainingKills / (killsPerSecond || 1);
+            const daysToComplete = Math.floor(secondsToComplete / 86400);
+            const hoursToComplete = Math.floor((secondsToComplete % 86400) / 3600);
+
+            timeToCompleteElement.textContent = `${daysToComplete}d ${hoursToComplete}h`;
+            countriesCountElement.textContent = countries.length;
+        }
+
+        // Initialize the page
+        createCountryCards();
+        updateUI();
+
+        // Update every 6 seconds
+        setInterval(updateKillCounter, 6000);
+    </script>
+</body>
+</html>
